@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบจัดการร้านน้ำ</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#eaf7f9;color:#16313c;text-align:center;padding:48px 20px}
+  img{width:88px;height:88px;border-radius:50%;display:none;margin:0 auto 16px}
+  h1{font-size:1.5rem}
+  p{font-size:1.05rem;line-height:1.6}
+</style>
+</head>
+<body>
+<img id="pic" alt="">
+<h1 id="title">กำลังเชื่อมต่อ LINE...</h1>
+<p id="msg"></p>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ใส่ LIFF ID ของคุณตรงนี้
+const LIFF_ID = "ใส่_LIFF_ID_ตรงนี้";
+
+const $ = id => document.getElementById(id);
+
+async function main() {
+  await liff.init({ liffId: LIFF_ID });
+  if (!liff.isLoggedIn()) { liff.login(); return; }
+  const user = await liff.getProfile();
+  $("title").textContent = "สวัสดีครับ คุณ " + user.displayName;
+  $("msg").textContent = "เชื่อมต่อ LINE สำเร็จแล้ว ✅";
+  if (user.pictureUrl) { $("pic").src = user.pictureUrl; $("pic").style.display = "block"; }
+}
+
+main().catch(err => {
+  $("title").textContent = "ยังเชื่อมต่อไม่ได้";
+  $("msg").textContent = err.message;
+});
+</script>
+</body>
+</html>
